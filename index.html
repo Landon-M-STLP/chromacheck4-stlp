@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ChromaCheck Simulator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="main-header">
+        <img src="STLP-KY-script-Logo.png" alt="STLP Logo" class="stlp-logo">
+        <h1>ChromaCheck Simulator</h1>
+        <p>The World Through CVD Eyes</p>
+    </header>
+
+    <div class="intro-container">
+        <p class="intro-text">
+            Welcome to the <strong>ChromaCheck Simulator</strong>, a tool designed to bridge the gap between classroom design and accessibility. 
+            This website helps teachers experience the world through the eyes of a student with Color Vision Deficiency (CVD). 
+            By uploading photos of bulletin boards, worksheets, or posters, you can instantly see how colors shift for those with CVD. 
+            This insight allows educators to identify color-based learning barriers and ensure that every classroom material is clear, 
+            effective, and inclusive for all students.
+        </p>
+
+        <button id="infoBtn" onclick="toggleInfo()">What is CVD?</button>
+        
+        <div id="cvdInfo" class="hidden-info">
+            <div class="info-grid">
+                <div class="info-item">
+                    <strong>Protanopia (Red-blind):</strong> This happens when the "red" cones in the eye are missing. People with this type often see reds as dark brownish-greens, and oranges or yellows can look like muted shades of gold.
+                </div>
+                <div class="info-item">
+                    <strong>Deuteranopia (Green-blind):</strong> This is the most common type and occurs when the "green" cones are missing. It’s similar to red-blindness, where greens look more like beige or tan, and it is very hard to tell the difference between red and green.
+                </div>
+                <div class="info-item">
+                    <strong>Tritanopia (Blue-blind):</strong> This is much rarer and involves the "blue" cones. To someone with blue-blindness, blue looks like green, and yellow might look like light grey or even violet.
+                </div>
+                <div class="info-item">
+                    <strong>Blue Cone Monochromacy (BCM):</strong> This is a more significant condition where both the red and green cones don't work at all. People with BCM mostly see the world in shades of grey, with only a very small amount of blue visible, and they are often very sensitive to bright light.
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <section class="upload-section">
+        <input type="file" id="imageUpload" accept="image/*">
+        <div id="previewContainer">
+            <p id="placeholderText">No image uploaded yet</p>
+            <p id="privacyNotice" style="font-size: 0.85rem; font-style: normal; color: #777; margin-top: -10px; margin-bottom: 15px;">
+                <strong>Privacy Note:</strong> Your photos are processed instantly in your browser; they are never uploaded to a server or saved.
+            </p>
+            <img id="imagePreview" src="" alt="Preview image">
+        </div>
+    </section>
+
+    <div class="controls">
+        <button onclick="applyFilter('none', this)" class="active">Normal View</button>
+        <button onclick="applyFilter('protanopia', this)">Protanopia (Red-Blind)</button>
+        <button onclick="applyFilter('deuteranopia', this)">Deuteranopia (Green-Blind)</button>
+        <button onclick="applyFilter('tritanopia', this)">Tritanopia (Blue-Blind)</button>
+        <button onclick="applyFilter('monochromacy', this)">BCM (Blue-Cone Monochromacy)</button>
+    </div>
+
+    <section class="comparison-container">
+        <div class="view-box">
+            <h3>Normal View</h3>
+            <div class="img-frame">
+                <img id="normalPreview" src="" alt="Normal preview">
+            </div>
+        </div>
+
+        <div class="view-box">
+            <h3>ChromaCheck Simulation: <span id="currentFilterLabel">Normal View</span></h3>
+            <div class="img-frame">
+                <img id="simPreview" src="" alt="Simulated preview">
+                <canvas id="simCanvas"></canvas>
+            </div>
+        </div>
+    </section>
+
+    <svg style="display: none;">
+        <defs>
+            <filter id="protanopia-filter">
+                <feColorMatrix type="matrix" values="
+                    0.567 0.433 0     0 0
+                    0.558 0.442 0     0 0
+                    0     0.242 0.758 0 0
+                    0     0     0     1 0" />
+            </filter>
+
+            <filter id="deuteranopia-filter">
+                <feColorMatrix type="matrix" values="
+                    0.625 0.375 0   0 0
+                    0.700 0.300 0   0 0
+                    0     0.300 0.7 0 0
+                    0     0     0   1 0" />
+            </filter>
+
+            <filter id="tritanopia-filter">
+                <feColorMatrix type="matrix" values="
+                    0.95  0.05  0     0 0
+                    0     0.433 0.567 0 0
+                    0     0.475 0.525 0 0
+                    0     0     0     1 0" />
+            </filter>
+        </defs>
+    </svg>
+
+    <script src="script.js"></script>
+</body>
+</html>
